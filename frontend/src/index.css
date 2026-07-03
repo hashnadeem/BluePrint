@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3E6E90 transparent;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bp-bg text-bp-text font-body antialiased;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Focus visibility - accessibility requirement */
+:focus-visible {
+  outline: 2px solid #FF6B35;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Registration-mark corner brackets - the signature element */
+.bp-card {
+  position: relative;
+  @apply bg-bp-paper text-bp-ink rounded-sm;
+}
+.bp-card::before,
+.bp-card::after,
+.bp-card .bp-corner-tl,
+.bp-card .bp-corner-br {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.bp-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #FF6B35;
+  border-left: 2px solid #FF6B35;
+}
+.bp-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #FF6B35;
+  border-right: 2px solid #FF6B35;
+}
+
+/* Stamp-style priority/status badges */
+.bp-stamp {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider border rounded-sm;
+  transform: rotate(-2deg);
+}
+
+.bp-scan-line {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.02) 3px,
+    rgba(255, 255, 255, 0.02) 4px
+  );
+}
+
+/* Ruler-style sidebar tick marks */
+.bp-ruler {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(143, 175, 196, 0.25) 0,
+    rgba(143, 175, 196, 0.25) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+.bp-fade-in {
+  animation: bpFadeIn 0.25s ease-out;
+}
+@keyframes bpFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input, textarea, select {
+  color-scheme: dark;
+}
